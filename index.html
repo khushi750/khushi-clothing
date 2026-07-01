@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khushi Clothing | Premium Traditional Sarees, Kurtis & Festive Wear</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Explore premium designer sarees, printed kurtis, georgette dresses, and festive wear at Khushi Clothing. Inspired by Laxmipati's rich ethnic styles.">
+    <!-- Google Fonts: Jost (Laxmipati typography style) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Announcement Bar Ticker (Top Header) -->
+    <div class="announcement-bar" id="announcement-bar">
+        <div class="announcement-container">
+            <span class="announcement-ticker" id="announcement-ticker">✨ FREE SHIPPING ACROSS INDIA ON ALL ORDERS ABOVE ₹999 ✨</span>
+        </div>
+    </div>
+
+    <!-- Premium Header & Navbar -->
+    <header class="main-header" id="main-header">
+        <div class="header-container">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Brand Logo (Pure Typography Elegant Serif / Sans) -->
+            <a href="#" class="brand-logo" id="logo">
+                <span class="brand-name-top">K H U S H I</span>
+                <span class="brand-name-sub">C L O T H I N G</span>
+            </a>
+
+            <!-- Navigation Links (Shop index style) -->
+            <nav class="navbar" id="navbar">
+                <ul class="nav-links">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#categories" class="nav-link">Collections</a></li>
+                    <li><a href="#shop" class="nav-link">Shop All</a></li>
+                    <li><a href="#lookbook" class="nav-link">Lookbook</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                </ul>
+            </nav>
+
+            <!-- Utility Controls (Search, Wishlist, Theme Toggle, Cart) -->
+            <div class="header-utilities">
+                <button class="utility-btn" id="search-toggle-btn" aria-label="Search Catalog">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="utility-btn" id="wishlist-toggle-btn" aria-label="Open Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="wishlist-badge" id="wishlist-badge">0</span>
+                </button>
+                <button class="utility-btn" id="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-sun" id="theme-icon"></i>
+                </button>
+                <button class="utility-btn cart-toggle-btn" id="cart-toggle-btn" aria-label="Open Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar Drawer -->
+        <div class="search-overlay" id="search-overlay">
+            <div class="search-container">
+                <input type="text" id="search-input-header" placeholder="Search for sarees, chiffon, printed kurtis...">
+                <button class="search-close-btn" id="search-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-carousel">
+                <div class="hero-slide active">
+                    <div class="hero-bg" style="background-image: linear-gradient(rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1610030470202-b2583e550d61?q=80&w=1920&auto=format&fit=crop');"></div>
+                    <div class="hero-content-container">
+                        <div class="hero-content">
+                            <span class="hero-subtitle">NEW ARRIVALS 2026</span>
+                            <h1 class="hero-title">The Festive Sari Splendour</h1>
+                            <p class="hero-description">Drape yourself in heritage. Discover designer georgette sarees and floral chiffon collections inspired by timeless Indian beauty.</p>
+                            <div class="hero-actions">
+                                <a href="#shop" class="btn btn-primary">Shop Sarees</a>
+                                <a href="#categories" class="btn btn-outline">Explore Collections</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+                <span class="scroll-text">Scroll Down</span>
+            </div>
+        </section>
+
+        <!-- Circular Categories Section (Laxmipati Style) -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">SHOP BY CATEGORY</span>
+                    <h2 class="section-title">Explore Curated Collections</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <!-- Horizontal scrollable list of circular bubbles -->
+                <div class="categories-bubble-grid">
+                    <div class="bubble-card" data-category="Sarees">
+                        <div class="bubble-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=300&auto=format&fit=crop" alt="Designer Sarees">
+                        </div>
+                        <h4>Sarees</h4>
+                    </div>
+                    <div class="bubble-card" data-category="Kurtis">
+                        <div class="bubble-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=300&auto=format&fit=crop" alt="Kurtis & Tunics">
+                        </div>
+                        <h4>Kurtis</h4>
+                    </div>
+                    <div class="bubble-card" data-category="Lehengas">
+                        <div class="bubble-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=300&auto=format&fit=crop" alt="Lehenga Cholis">
+                        </div>
+                        <h4>Lehengas</h4>
+                    </div>
+                    <div class="bubble-card" data-category="Fusion">
+                        <div class="bubble-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=300&auto=format&fit=crop" alt="Fusion Wear">
+                        </div>
+                        <h4>Fusion Wear</h4>
+                    </div>
+                    <div class="bubble-card" data-category="Lounge">
+                        <div class="bubble-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" alt="Loungewear">
+                        </div>
+                        <h4>Lounge Sets</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Core Philosophy -->
+        <section class="features-section">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <h3>Premium Fabrics</h3>
+                        <p>Specializing in flowing georgettes, rich banarasi silks, airy chiffons, and comfortable breathable linens.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3>Intricate Zari Work</h3>
+                        <p>Beautiful borders, designer printed designs, and hand-embroidered panels created by master artisans.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3>Fast Shipping</h3>
+                        <p>Direct door-to-door delivery with secure packaging and simple 7-day exchange policies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Catalog Section -->
+        <section class="shop-section" id="shop">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag">CATALOG</span>
+                        <h2 class="section-title">Browse Our Boutique</h2>
+                    </div>
+                    <!-- Sorting & Layout Controls -->
+                    <div class="shop-controls">
+                        <div class="sort-wrapper">
+                            <label for="sort-select">Sort By:</label>
+                            <select id="sort-select" class="sort-select">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shop-layout">
+                    <!-- Sidebar Filters -->
+                    <aside class="shop-sidebar" id="shop-sidebar">
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">Categories</h4>
+                            <ul class="filter-list" id="category-filters">
+                                <li><button class="filter-btn active" data-filter="all">All Styles</button></li>
+                                <li><button class="filter-btn" data-filter="Sarees">Sarees</button></li>
+                                <li><button class="filter-btn" data-filter="Kurtis">Printed Kurtis</button></li>
+                                <li><button class="filter-btn" data-filter="Lehengas">Lehengas</button></li>
+                                <li><button class="filter-btn" data-filter="Fusion">Fusion Wear</button></li>
+                                <li><button class="filter-btn" data-filter="Lounge">Loungewear</button></li>
+                            </ul>
+                        </div>
+
+                        <!-- Fabric Filter (New addition from reference) -->
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">Fabric</h4>
+                            <ul class="filter-list" id="fabric-filters">
+                                <li><button class="fabric-filter-btn active" data-fabric="all">All Fabrics</button></li>
+                                <li><button class="fabric-filter-btn" data-fabric="Georgette">Georgette</button></li>
+                                <li><button class="fabric-filter-btn" data-fabric="Chiffon">Chiffon</button></li>
+                                <li><button class="fabric-filter-btn" data-fabric="Silk">Banarasi Silk</button></li>
+                                <li><button class="fabric-filter-btn" data-fabric="Cotton">Premium Cotton</button></li>
+                                <li><button class="fabric-filter-btn" data-fabric="Linen">Linen</button></li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">Price Filter</h4>
+                            <div class="price-range-wrapper">
+                                <input type="range" id="price-slider" min="0" max="8000" step="250" value="8000">
+                                <div class="price-labels">
+                                    <span>₹0</span>
+                                    <span id="price-val-label">₹8,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <h4 class="widget-title">Search</h4>
+                            <div class="sidebar-search-box">
+                                <input type="text" id="sidebar-search" placeholder="Type keyword...">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <button class="btn btn-outline btn-sm btn-block" id="reset-filters-btn">Clear All Filters</button>
+                    </aside>
+
+                    <!-- Products Grid Content Area -->
+                    <div class="products-area">
+                        <div class="products-grid" id="products-grid">
+                            <!-- Loaded via JS -->
+                        </div>
+                        <!-- Empty Catalog State -->
+                        <div class="empty-products" id="empty-products" style="display: none;">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <h3>No Outfits Match Filters</h3>
+                            <p>Try clearing current filters to explore our full traditional collections.</p>
+                            <button class="btn btn-primary" id="empty-reset-btn">View All Collections</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Lookbook Section -->
+        <section class="lookbook-section" id="lookbook">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">LOOKBOOK 2026</span>
+                    <h2 class="section-title">Graceful Moments</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="lookbook-masonry">
+                    <div class="lookbook-item lookbook-tall">
+                        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=600&auto=format&fit=crop" alt="Traditional Red Drape">
+                        <div class="lookbook-hover">
+                            <span>Saffron Georgette Sari</span>
+                            <a href="#shop" class="lookbook-shop-btn">Shop the Look</a>
+                        </div>
+                    </div>
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?q=80&w=600&auto=format&fit=crop" alt="Floral styling">
+                        <div class="lookbook-hover">
+                            <span>Peach Chiffon Series</span>
+                            <a href="#shop" class="lookbook-shop-btn">Shop the Look</a>
+                        </div>
+                    </div>
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=600&auto=format&fit=crop" alt="Modern Fusion">
+                        <div class="lookbook-hover">
+                            <span>Teal Silk Tunic</span>
+                            <a href="#shop" class="lookbook-shop-btn">Shop the Look</a>
+                        </div>
+                    </div>
+                    <div class="lookbook-item lookbook-tall">
+                        <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=600&auto=format&fit=crop" alt="Red Silk Saree">
+                        <div class="lookbook-hover">
+                            <span>Scarlet Banarasi Silk</span>
+                            <a href="#shop" class="lookbook-shop-btn">Shop the Look</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Reviews Section (Judge.me/Laxmipati style) -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">VERIFIED REVIEWS</span>
+                    <h2 class="section-title">Customer Stories</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="reviews-slider-container">
+                    <div class="reviews-slider" id="reviews-slider">
+                        <!-- Review 1 -->
+                        <div class="review-slide active">
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <blockquote class="review-text">
+                                "The georgette quality is absolutely beautiful! It has that classic Laxmipati-style floaty drape. The zari work is detailed and doesn't prick. Truly happy with my purchase!"
+                            </blockquote>
+                            <cite class="review-author">Sunita M., Surat <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span></cite>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="review-slide">
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <blockquote class="review-text">
+                                "Stunning printed kurtis. Extremely comfortable for daily wear, even in peak summers. Simple neck detailing looks elegant."
+                            </blockquote>
+                            <cite class="review-author">Harini S., Chennai <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span></cite>
+                        </div>
+                        <!-- Review 3 -->
+                        <div class="review-slide">
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <blockquote class="review-text">
+                                "Ordered the Banarasi Saree for a wedding. The crimson shade is rich, and the golden work glows elegantly under lights. Exceptional shipping speed."
+                            </blockquote>
+                            <cite class="review-author">Priyanka G., Jaipur <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span></cite>
+                        </div>
+                    </div>
+
+                    <!-- Slider Dots -->
+                    <div class="slider-dots" id="slider-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Subscription -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-card">
+                    <h2>Join the Khushi Parivaar</h2>
+                    <p>Subscribe to receive early notifications on new sari collection launches, printed kurti drops, and exclusive festive deals.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" id="newsletter-email" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                    <div class="newsletter-feedback" id="newsletter-feedback">Welcome to our community! Discount coupon code sent to your email.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Shopping Bag (<span id="cart-count">0</span>)</h3>
+            <button class="close-cart-btn" id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div class="cart-body" id="cart-body">
+            <div class="empty-cart" id="empty-cart-view">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <p>Your shopping bag is currently empty.</p>
+                <button class="btn btn-primary" id="cart-start-shopping">Start Shopping</button>
+            </div>
+            <div class="cart-items-list" id="cart-items-list"></div>
+        </div>
+
+        <!-- Cart Footer with Pricing -->
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₹0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Shipping Charges</span>
+                    <span class="free-shipping">FREE SHIPPING</span>
+                </div>
+                <div class="total-row total-grand">
+                    <span>Grand Total</span>
+                    <span id="cart-total">₹0.00</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer (New additions from reference) -->
+    <div class="wishlist-drawer-overlay" id="wishlist-overlay"></div>
+    <div class="wishlist-drawer" id="wishlist-drawer">
+        <div class="wishlist-header">
+            <h3>My Wishlist (<span id="wishlist-count-label">0</span>)</h3>
+            <button class="close-wishlist-btn" id="close-wishlist-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="wishlist-body" id="wishlist-body">
+            <div class="empty-wishlist" id="empty-wishlist-view">
+                <i class="fa-regular fa-heart"></i>
+                <p>Your wishlist is empty.</p>
+                <button class="btn btn-primary" id="wishlist-start-shopping">Add Some Outfits</button>
+            </div>
+            <div class="wishlist-items-list" id="wishlist-items-list"></div>
+        </div>
+    </div>
+
+    <!-- Detailed Product View Modal -->
+    <div class="product-modal-overlay" id="product-modal">
+        <div class="product-modal-container">
+            <button class="product-modal-close" id="product-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="product-modal-content" id="product-modal-content">
+                <!-- Dynamically populated via app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal Overlay -->
+    <div class="checkout-modal-overlay" id="checkout-modal">
+        <div class="checkout-modal-container">
+            <button class="checkout-modal-close" id="checkout-modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            
+            <!-- Checkout Form -->
+            <div class="checkout-content" id="checkout-form-content">
+                <h2 class="checkout-title">Checkout Details</h2>
+                <form id="checkout-payment-form" class="checkout-form">
+                    <div class="form-section">
+                        <h4>Contact Details</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-name">Full Name *</label>
+                                <input type="text" id="checkout-name" required placeholder="Khushi Patel">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-email">Email Address *</label>
+                                <input type="email" id="checkout-email" required placeholder="khushi@example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Shipping Address</h4>
+                        <div class="form-group">
+                            <label for="checkout-address">Street Address *</label>
+                            <input type="text" id="checkout-address" required placeholder="Apartment, building, society details">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-city">City *</label>
+                                <input type="text" id="checkout-city" required placeholder="Surat">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-pincode">Pincode *</label>
+                                <input type="text" id="checkout-pincode" pattern="[0-9]{6}" required placeholder="395003">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Payment Details (Simulated)</h4>
+                        <div class="form-group">
+                            <label for="checkout-card">Card Number *</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="checkout-card" pattern="[0-9]{16}" required placeholder="4111 2222 3333 4444">
+                                <i class="fa-regular fa-credit-card"></i>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-expiry">Expiry Date *</label>
+                                <input type="text" id="checkout-expiry" required placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-cvv">CVV *</label>
+                                <input type="password" id="checkout-cvv" pattern="[0-9]{3}" required placeholder="***">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Box -->
+                    <div class="checkout-summary-box">
+                        <div class="summary-header">Items Summary</div>
+                        <div class="summary-items" id="checkout-summary-items"></div>
+                        <div class="summary-total-row">
+                            <span>Amount to Pay:</span>
+                            <span id="checkout-total-price">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-large">Place Order (₹<span id="checkout-btn-price">0.00</span>)</button>
+                </form>
+            </div>
+
+            <!-- Success State -->
+            <div class="checkout-success" id="checkout-success-content" style="display: none;">
+                <div class="success-icon-wrapper">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2>Order Placed Successfully!</h2>
+                <p class="success-subtitle">Thank you for shopping with Khushi Clothing.</p>
+                <div class="order-details-box">
+                    <p>Order ID: <strong id="success-order-id">#KC-9472-8591</strong></p>
+                    <p>Expected Delivery: <strong>3-5 Business Days</strong></p>
+                </div>
+                <p class="success-note">Your order details and invoice tracking URL have been shared with <span id="success-email-addr">your email</span>.</p>
+                <button class="btn btn-primary" id="success-close-btn">Keep Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-notification" id="toast-notification">
+        <i class="fa-solid fa-circle-check toast-icon" id="toast-icon"></i>
+        <span class="toast-message" id="toast-message">Item added to shopping bag.</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Info -->
+                <div class="footer-widget brand-widget">
+                    <a href="#" class="brand-logo footer-logo">
+                        <span class="brand-name-top">K H U S H I</span>
+                        <span class="brand-name-sub">C L O T H I N G</span>
+                    </a>
+                    <p class="brand-desc">Curating premium sarees, printed kurtis, and designer ethnic wear for the modern woman who values tradition, heritage, and style.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-widget">
+                    <h4>Collections</h4>
+                    <ul class="footer-links">
+                        <li><a href="#shop" class="category-footer-link" data-cat="Sarees">Designer Sarees</a></li>
+                        <li><a href="#shop" class="category-footer-link" data-cat="Kurtis">Printed Kurtis</a></li>
+                        <li><a href="#shop" class="category-footer-link" data-cat="Lehengas">Festive Lehengas</a></li>
+                        <li><a href="#shop" class="category-footer-link" data-cat="Fusion">Fusion Wear</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Details -->
+                <div class="footer-widget">
+                    <h4>Help & Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Size Guides</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-widget">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i> 402, Laxmi Textile Market, Ring Road, Surat, Gujarat, India</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 98989 12345</li>
+                        <li><i class="fa-solid fa-envelope"></i> care@khushiclothing.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Khushi Clothing. All rights reserved.</p>
+                <div class="footer-payment-logos">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-amex"></i>
+                    <i class="fa-brands fa-credit-card"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
