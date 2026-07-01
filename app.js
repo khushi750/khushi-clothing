@@ -175,6 +175,39 @@ const announcements = [
 let currentAnnIdx = 0;
 
 /* ==========================================================================
+   FALLBACK IMAGE GENERATION (FOR OFFLINE / BLOCKED NETWORKS)
+   ========================================================================== */
+function getFallbackImage(title, category, colorHex) {
+    const bgColor = colorHex || "#7e1518";
+    const textColor = "#ffffff";
+    const catText = category ? category.toUpperCase() : "OUTFIT";
+    const cleanTitle = title ? title.replace(/'/g, "") : "Designer Collection";
+    
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="100%" height="100%">
+            <defs>
+                <linearGradient id="grad_${cleanTitle.replace(/\s+/g, '_')}" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:${bgColor};stop-opacity:0.9" />
+                    <stop offset="100%" style="stop-color:#1c1c1c;stop-opacity:0.95" />
+                </linearGradient>
+            </defs>
+            <rect width="300" height="400" fill="url(#grad_${cleanTitle.replace(/\s+/g, '_')})" />
+            
+            <circle cx="150" cy="150" r="45" fill="none" stroke="${textColor}" stroke-width="1.5" opacity="0.3"/>
+            <path d="M150 115 L150 185 M115 150 L185 150" stroke="${textColor}" stroke-width="1" opacity="0.2"/>
+            <path d="M130 140 C135 125 165 125 170 140 C165 155 135 155 130 140" fill="none" stroke="${textColor}" stroke-width="1.5" opacity="0.4" />
+            
+            <text x="50%" y="45" font-family="'Jost', sans-serif" font-size="10" font-weight="700" letter-spacing="4" fill="${textColor}" opacity="0.6" text-anchor="middle">KHUSHI CLOTHING</text>
+            <line x1="120" y1="55" x2="180" y2="55" stroke="${textColor}" stroke-width="1" opacity="0.3" />
+            
+            <text x="50%" y="250" font-family="'Jost', sans-serif" font-size="15" font-weight="500" letter-spacing="1" fill="${textColor}" text-anchor="middle">${cleanTitle}</text>
+            <text x="50%" y="275" font-family="'Jost', sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="${textColor}" opacity="0.7" text-anchor="middle">${catText}</text>
+        </svg>
+    `;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+/* ==========================================================================
    DOM SELECTORS
    ========================================================================== */
 // Header
@@ -407,7 +440,7 @@ function bindEvents() {
         });
     });
 
-    // Fabric filter triggers (Laxmipati reference)
+    // Fabric filter triggers
     fabricFilters.forEach(btn => {
         btn.addEventListener("click", () => {
             fabricFilters.forEach(b => b.classList.remove("active"));
@@ -547,7 +580,7 @@ function renderProducts() {
         // Category Filter
         const matchesCategory = activeFilters.category === "all" || product.category === activeFilters.category;
         
-        // Fabric Filter (Laxmipati aligned)
+        // Fabric Filter
         const matchesFabric = activeFilters.fabric === "all" || product.fabric === activeFilters.fabric;
         
         // Price Filter
@@ -610,14 +643,16 @@ function renderProducts() {
                 }
             }
 
+            const cleanTitle = product.title.replace(/'/g, "\\'");
+
             card.innerHTML = `
                 ${badgeHTML}
                 <button class="wishlist-btn-card ${wishActive}" data-id="${product.id}" aria-label="Add to Wishlist">
                     <i class="${heartIconClass}"></i>
                 </button>
                 <div class="product-img-container" data-id="${product.id}">
-                    <img src="${product.image}" alt="${product.title}">
-                    <img src="${product.imageHover}" alt="${product.title} Details" class="product-img-hover">
+                    <img src="${product.image}" alt="${product.title}" onerror="this.onerror=null; this.src=getFallbackImage('${cleanTitle}', '${product.category}', '${product.colors[0].hex}');">
+                    <img src="${product.imageHover}" alt="${product.title} Details" class="product-img-hover" onerror="this.onerror=null; this.src=getFallbackImage('${cleanTitle} Details', '${product.category}', '${product.colors[0].hex}');">
                     <div class="product-action-overlay">
                         <button class="quick-view-btn" data-id="${product.id}" aria-label="Quick View"><i class="fa-regular fa-eye"></i> View</button>
                         <button class="quick-add-btn" data-id="${product.id}" aria-label="Quick Add to Bag"><i class="fa-solid fa-bag-shopping"></i> Add</button>
@@ -767,11 +802,12 @@ function updateCartUI() {
         
         cartItemsList.innerHTML = "";
         cart.forEach((item, index) => {
+            const cleanTitle = item.title.replace(/'/g, "\\'");
             const itemNode = document.createElement("div");
             itemNode.className = "cart-item";
             itemNode.innerHTML = `
                 <div class="cart-item-img">
-                    <img src="${item.image}" alt="${item.title}">
+                    <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null; this.src=getFallbackImage('${cleanTitle}', '', '');">
                 </div>
                 <div class="cart-item-info">
                     <h4 class="cart-item-title">${item.title}</h4>
@@ -862,21 +898,18 @@ function moveWishlistToCart(index) {
     const item = wishlist[index];
     const product = products.find(p => p.id === item.id);
     if (product) {
-        // Move with default size and color
         const defSize = product.sizes[0];
         const defColor = product.colors[0].name;
         
-        // Add to shopping bag
         addToCart(product.id, 1, defSize, defColor);
         
-        // Remove from wishlist
         wishlist.splice(index, 1);
         saveWishlist();
         updateWishlistUI();
         renderProducts();
         
         closeWishlist();
-        openCart(); // Slide cart open automatically
+        openCart();
     }
 }
 
@@ -900,9 +933,10 @@ function updateWishlistUI() {
         wishlist.forEach((item, index) => {
             const itemNode = document.createElement("div");
             itemNode.className = "wishlist-item";
+            const cleanTitle = item.title.replace(/'/g, "\\'");
             itemNode.innerHTML = `
                 <div class="wishlist-item-img">
-                    <img src="${item.image}" alt="${item.title}">
+                    <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null; this.src=getFallbackImage('${cleanTitle}', '', '');">
                 </div>
                 <div class="wishlist-item-info">
                     <div>
@@ -920,7 +954,7 @@ function updateWishlistUI() {
     }
 }
 
-// Bind to window globally for HTML button tags
+// Bind to window globally
 window.changeQuantity = changeQuantity;
 window.removeFromCart = removeFromCart;
 window.removeWishlistItem = removeWishlistItem;
@@ -975,17 +1009,19 @@ function openProductModal(productId) {
         }
     }
 
+    const cleanTitle = product.title.replace(/'/g, "\\'");
+
     productModalContent.innerHTML = `
         <div class="modal-media-column">
             <div class="modal-main-img-box">
-                <img id="modal-main-img" src="${product.image}" alt="${product.title}">
+                <img id="modal-main-img" src="${product.image}" alt="${product.title}" onerror="this.onerror=null; this.src=getFallbackImage('${cleanTitle}', '${product.category}', '${product.colors[0].hex}');">
             </div>
             <div class="modal-thumbnails">
                 <div class="modal-thumb active" data-img-url="${product.image}">
-                    <img src="${product.image}" alt="Main Thumb">
+                    <img src="${product.image}" alt="Main Thumb" onerror="this.onerror=null; this.src=getFallbackImage('${cleanTitle}', '${product.category}', '${product.colors[0].hex}');">
                 </div>
                 <div class="modal-thumb" data-img-url="${product.imageHover}">
-                    <img src="${product.imageHover}" alt="Hover Thumb">
+                    <img src="${product.imageHover}" alt="Hover Thumb" onerror="this.onerror=null; this.src=getFallbackImage('${cleanTitle} Details', '${product.category}', '${product.colors[0].hex}');">
                 </div>
             </div>
         </div>
